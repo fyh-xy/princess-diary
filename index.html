@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>小公主的日常</title>
+<style>
+:root {
+  --pink: #FF91A4;
+  --pink-light: #FFB6C1;
+  --pink-bg: #FFF0F5;
+  --pink-card: #FFFFFF;
+  --pink-dark: #FF69B4;
+  --text: #5D4037;
+  --text-light: #8D6E63;
+  --shadow: 0 4px 15px rgba(255, 145, 164, 0.2);
+  --radius: 20px;
+  --nav-height: 70px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(180deg, #FFF0F5 0%, #FFE4E1 50%, #FFF0F5 100%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: var(--nav-height);
+}
+
+/* 装饰元素 */
+.decorations {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.deco-heart {
+  position: absolute;
+  color: var(--pink-light);
+  opacity: 0.3;
+  animation: float 6s ease-in-out infinite;
+}
+.deco-heart:nth-child(1) { top:5%; left:5%; font-size:2rem; animation-delay:0s; }
+.deco-heart:nth-child(2) { top:15%; right:8%; font-size:1.5rem; animation-delay:1s; }
+.deco-heart:nth-child(3) { top:30%; left:3%; font-size:2.5rem; animation-delay:2s; }
+.deco-heart:nth-child(4) { top:50%; right:5%; font-size:1.8rem; animation-delay:0.5s; }
+.deco-heart:nth-child(5) { top:70%; left:6%; font-size:2.2rem; animation-delay:1.5s; }
+.deco-heart:nth-child(6) { top:85%; right:10%; font-size:1.6rem; animation-delay:3s; }
+
+.deco-flower {
+  position: absolute;
+  opacity: 0.25;
+  animation: float 8s ease-in-out infinite;
+}
+.deco-flower:nth-child(7) { top:10%; right:15%; font-size:2rem; animation-delay:0.8s; }
+.deco-flower:nth-child(8) { top:40%; left:8%; font-size:1.8rem; animation-delay:2.5s; }
+.deco-flower:nth-child(9) { top:60%; right:4%; font-size:2.5rem; animation-delay:1.2s; }
+.deco-flower:nth-child(10) { top:80%; left:10%; font-size:2rem; animation-delay:3.5s; }
+
+@keyframes float {
+  0%,100% { transform:translateY(0) rotate(0deg); }
+  50% { transform:translateY(-20px) rotate(10deg); }
+}
+
+/* Hello Kitty SVG 背景 */
+.hk-bg {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+  width: 300px;
+  height: 300px;
+}
+
+/* 页面 */
+.page {
+  display: none;
+  padding: 16px;
+  position: relative;
+  z-index: 1;
+  animation: fadeSlideIn 0.3s ease;
+}
+.page.active { display: block; }
+
+@keyframes fadeSlideIn {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* 顶部横幅 */
+.banner {
+  background: linear-gradient(135deg, var(--pink) 0%, var(--pink-dark) 100%);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.banner::before {
+  content: '🎀';
+  position: absolute;
+  left: 10px; top: 5px;
+  font-size: 1.5rem;
+  opacity: 0.6;
+}
+.banner::after {
+  content: '🎀';
+  position: absolute;
+  right: 10px; bottom: 5px;
+  font-size: 1.5rem;
+  opacity: 0.6;
+  transform: scaleX(-1);
+}
+.banner h1 { font-size: 1.1rem; font-weight: 500; margin-bottom: 4px; }
+.banner .love-days { font-size: 1.8rem; font-weight: 700; }
+.banner .love-days small { font-size: 0.9rem; opacity: 0.9; }
+
+/* 卡片 */
+.card {
+  background: var(--pink-card);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 182, 193, 0.3);
+}
+
+/* 问候语 */
+.greeting-card {
+  background: linear-gradient(135deg, #FFF0F5 0%, #FFE4E1 100%);
+  border: 1px solid var(--pink-light);
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.greeting-card .greeting-icon { font-size: 2rem; display: block; margin-bottom: 6px; }
+.greeting-card .greeting-text { color: var(--text); font-weight: 500; }
+
+/* 数据卡片2x2 */
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.data-card {
+  background: var(--pink-card);
+  border-radius: var(--radius);
+  padding: 16px 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 182, 193, 0.3);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.data-card:active { transform: scale(0.95); }
+.data-card .data-icon { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+.data-card .data-label { font-size: 0.75rem; color: var(--text-light); margin-bottom: 4px; }
+.data-card .data-value { font-size: 1.2rem; font-weight: 600; color: var(--pink); }
+
+/* 底部导航 */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: var(--nav-height);
+  background: #fff;
+  border-top: 2px solid var(--pink-light);
+  display: flex;
+  z-index: 100;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 15px rgba(255, 145, 164, 0.15);
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-light);
+  gap: 2px;
+}
+.nav-item .nav-icon { font-size: 1.4rem; transition: transform 0.2s; }
+.nav-item .nav-label { font-size: 0.65rem; font-weight: 500; }
+.nav-item.active { color: var(--pink-dark); }
+.nav-item.active .nav-icon { transform: scale(1.2); }
+.nav-item:active { transform: scale(0.9); }
+
+/* 天气页面 */
+.weather-main {
+  text-align: center;
+  padding: 10px 0;
+}
+.weather-city { font-size: 1rem; color: var(--text-light); }
+.weather-temp { font-size: 3.5rem; font-weight: 700; color: var(--pink); line-height: 1; }
+.weather-desc { font-size: 1rem; color: var(--text-light); margin-bottom: 8px; }
+
+.forecast-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 0 10px;
+  scroll-snap-type: x mandatory;
+}
+.forecast-item {
+  flex: 0 0 auto;
+  min-width: 80px;
+  text-align: center;
+  padding: 12px 10px;
+  background: #FFF0F5;
+  border-radius: 16px;
+  scroll-snap-align: start;
+}
+.forecast-item .fc-day { font-size: 0.7rem; color: var(--text-light); }
+.forecast-item .fc-icon { font-size: 1.5rem; margin: 4px 0; }
+.forecast-item .fc-temp { font-size: 0.85rem; font-weight: 600; }
+
+.weather-detail-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.weather-detail-item {
+  text-align: center;
+  padding: 14px 8px;
+  background: #FFF0F5;
+  border-radius: 16px;
+}
+.weather-detail-item .wd-icon { font-size: 1.3rem; }
+.weather-detail-item .wd-label { font-size: 0.7rem; color: var(--text-light); margin: 2px 0; }
+.weather-detail-item .wd-value { font-size: 0.95rem; font-weight: 600; }
+
+.advice-list { display: flex; flex-direction: column; gap: 10px; }
+.advice-item {
+  background: #FFF0F5;
+  border-radius: 16px;
+  padding: 14px;
+  border-left: 4px solid var(--pink);
+}
+.advice-item .advice-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--pink); }
+.advice-item .advice-text { font-size: 0.8rem; color: var(--text-light); line-height: 1.5; }
+
+/* 例假页面 */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.calendar-header .month-title { font-size: 1.1rem; font-weight: 600; }
+.calendar-header button {
+  background: var(--pink-light);
+  border: none;
+  border-radius: 50%;
+  width: 32px; height: 32px;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.2s;
+}
+.calendar-header button:active { transform: scale(0.8); }
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.calendar-grid .day-header {
+  font-size: 0.7rem;
+  color: var(--pink);
+  font-weight: 600;
+  padding: 4px 0;
+}
+.calendar-grid .day-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.calendar-grid .day-cell:hover { background: #FFE4E1; }
+.calendar-grid .day-cell.period {
+  background: var(--pink-light);
+  color: #fff;
+  font-weight: 600;
+}
+.calendar-grid .day-cell.today {
+  border: 2px solid var(--pink-dark);
+}
+.calendar-grid .day-cell.other-month { color: #ddd; pointer-events: none; }
+
+.btn-record {
+  display: block;
+  width: 100%;
+  margin: 14px 0;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--pink-dark) 100%);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+  transition: transform 0.2s;
+}
+.btn-record:active { transform: scale(0.95); }
+
+.guide-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.guide-tab {
+  padding: 8px 16px;
+  background: #FFF0F5;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+  color: var(--text-light);
+}
+.guide-tab.active {
+  background: var(--pink);
+  color: #fff;
+  border-color: var(--pink);
+}
+.guide-content { font-size: 0.82rem; line-height: 1.8; color: var(--text-light); }
+
+.history-list { max-height: 200px; overflow-y: auto; }
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #FFF0F5;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+}
+
+/* 习惯页面 */
+.habit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.habit-header h2 { font-size: 1.2rem; }
+.habit-header .date-text { font-size: 0.8rem; color: var(--text-light); }
+.habit-header .btn-add {
+  width: 36px; height: 36px;
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 105, 180, 0.3);
+  transition: transform 0.2s;
+}
+.habit-header .btn-add:active { transform: scale(0.8); }
+
+.habit-list { display: flex; flex-direction: column; gap: 10px; }
+.habit-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+.habit-item:active { transform: scale(0.97); }
+.habit-item.done {
+  background: #FFF0F5;
+  border-color: var(--pink-light);
+}
+.habit-item.done .habit-name { color: #ccc; text-decoration: line-through; }
+.habit-item .habit-icon { font-size: 1.6rem; }
+.habit-item .habit-name { flex:1; font-size: 0.95rem; font-weight: 500; }
+.habit-item .habit-check {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--pink-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-size: 0.85rem;
+  color: transparent;
+}
+.habit-item.done .habit-check {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+}
+
+/* 待办页面 */
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.todo-header h2 { font-size: 1.2rem; }
+.todo-header .btn-add-todo {
+  width: 36px; height: 36px;
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 105, 180, 0.3);
+  transition: transform 0.2s;
+}
+.todo-header .btn-add-todo:active { transform: scale(0.8); }
+
+.todo-list { display: flex; flex-direction: column; gap: 10px; }
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+}
+.todo-item .todo-check {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--pink-light);
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: transparent;
+  transition: all 0.2s;
+}
+.todo-item.done .todo-check {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+}
+.todo-item.done .todo-text { text-decoration: line-through; color: #ccc; }
+.todo-item .todo-text { flex:1; font-size: 0.9rem; }
+.todo-item .todo-tags { display: flex; gap: 4px; }
+.todo-item .todo-tag {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+.todo-tag.important { background: #FFE4E1; color: #FF4757; }
+.todo-tag.urgent { background: #FFF3E0; color: #FF6B35; }
+.todo-item .todo-delete {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: #FFE4E1;
+  color: var(--pink);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.todo-item .todo-delete:active { transform: scale(0.8); }
+
+/* 弹窗 */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: #fff;
+  border-radius: 24px;
+  padding: 24px;
+  width: 85%;
+  max-width: 380px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn {
+  from { transform: scale(0.8); opacity:0; }
+  to { transform: scale(1); opacity:1; }
+}
+.modal h3 { font-size: 1.1rem; margin-bottom: 16px; text-align: center; }
+.modal input, .modal select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #FFE4E1;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.modal input:focus { border-color: var(--pink); }
+.modal .btn-row { display: flex; gap: 10px; }
+.modal .btn {
+  flex:1;
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.modal .btn:active { transform: scale(0.95); }
+.modal .btn-primary {
+  background: var(--pink);
+  color: #fff;
+}
+.modal .btn-cancel {
+  background: #FFE4E1;
+  color: var(--text-light);
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar { height:4px; width:4px; }
+::-webkit-scrollbar-thumb { background: var(--pink-light); border-radius: 4px; }
+
+/* 响应式 */
+@media (min-width: 481px) {
+  .app {
+    border-left: 1px solid rgba(255,182,193,0.2);
+    border-right: 1px solid rgba(255,182,193,0.2);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- 装饰元素 -->
+<div class="decorations">
+  <span class="deco-heart">💕</span><span class="deco-heart">💗</span><span class="deco-heart">💖</span>
+  <span class="deco-heart">💝</span><span class="deco-heart">💕</span><span class="deco-heart">💗</span>
+  <span class="deco-flower">🌸</span><span class="deco-flower">🌷</span>
+  <span class="deco-flower">🌸</span><span class="deco-flower">🌷</span>
+</div>
+
+<!-- Hello Kitty 背景 -->
+<svg class="hk-bg" viewBox="0 0 200 200">
+  <ellipse cx="65" cy="55" rx="22" ry="28" fill="#ddd" stroke="#ccc" stroke-width="1"/>
+  <ellipse cx="65" cy="55" rx="12" ry="18" fill="#FFB6C1"/>
+  <ellipse cx="135" cy="55" rx="22" ry="28" fill="#ddd" stroke="#ccc" stroke-width="1"/>
+  <ellipse cx="135" cy="55" rx="12" ry="18" fill="#FFB6C1"/>
+  <ellipse cx="100" cy="115" rx="65" ry="55" fill="#ddd" stroke="#ccc" stroke-width="1"/>
+  <ellipse cx="78" cy="105" rx="6" ry="8" fill="#999"/>
+  <ellipse cx="122" cy="105" rx="6" ry="8" fill="#999"/>
+  <ellipse cx="100" cy="118" rx="5" ry="4" fill="#FFD700"/>
+  <line x1="55" y1="108" x2="20" y2="100" stroke="#ccc" stroke-width="1.5"/>
+  <line x1="55" y1="115" x2="20" y2="115" stroke="#ccc" stroke-width="1.5"/>
+  <line x1="55" y1="122" x2="20" y2="130" stroke="#ccc" stroke-width="1.5"/>
+  <line x1="145" y1="108" x2="180" y2="100" stroke="#ccc" stroke-width="1.5"/>
+  <line x1="145" y1="115" x2="180" y2="115" stroke="#ccc" stroke-width="1.5"/>
+  <line x1="145" y1="122" x2="180" y2="130" stroke="#ccc" stroke-width="1.5"/>
+  <g transform="translate(135,40)">
+    <ellipse cx="-8" cy="0" rx="8" ry="5" fill="#FF69B4"/>
+    <ellipse cx="8" cy="0" rx="8" ry="5" fill="#FF69B4"/>
+    <circle cx="0" cy="0" r="3" fill="#FF1493"/>
+  </g>
+</svg>
+
+<div class="app">
+
+  <!-- ========== 页面1：今日 ========== -->
+  <div class="page active" id="page-today">
+    <div class="banner">
+      <h1>小公主的日常 👑</h1>
+      <div class="love-days" id="loveDays">恋爱 <span id="loveCount">--</span> 天</div>
+      <small>始于 2025.2.5 💗</small>
+    </div>
+
+    <div class="card greeting-card">
+      <span class="greeting-icon">🌸</span>
+      <div class="greeting-text" id="greetingText">加油，你是最棒的小宝宝！</div>
+    </div>
+
+    <div class="data-grid">
+      <div class="data-card" onclick="switchPage('weather')">
+        <span class="data-icon">🌤️</span>
+        <div class="data-label">今日天气</div>
+        <div class="data-value" id="todayWeather">--°</div>
+      </div>
+      <div class="data-card" onclick="switchPage('period')">
+        <span class="data-icon">📅</span>
+        <div class="data-label">下次经期</div>
+        <div class="data-value" id="nextPeriod" style="font-size:0.9rem;">暂无数据</div>
+      </div>
+      <div class="data-card" onclick="switchPage('habits')">
+        <span class="data-icon">✅</span>
+        <div class="data-label">今日打卡</div>
+        <div class="data-value" id="todayCheckins">0/0</div>
+      </div>
+      <div class="data-card" onclick="switchPage('todos')">
+        <span class="data-icon">📝</span>
+        <div class="data-label">待办事项</div>
+        <div class="data-value" id="todoCount">0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 页面2：天气 ========== -->
+  <div class="page" id="page-weather">
+    <div class="card weather-main">
+      <div class="weather-city">📍 泰州</div>
+      <div class="weather-temp" id="wTemp">--°</div>
+      <div class="weather-desc" id="wDesc">加载中...</div>
+    </div>
+
+    <div class="forecast-row" id="forecastRow"></div>
+
+    <div class="weather-detail-row">
+      <div class="weather-detail-item">
+        <div class="wd-icon">🌡️</div>
+        <div class="wd-label">体感温度</div>
+        <div class="wd-value" id="feelsLike">--°</div>
+      </div>
+      <div class="weather-detail-item">
+        <div class="wd-icon">💧</div>
+        <div class="wd-label">湿度</div>
+        <div class="wd-value" id="humidity">--%</div>
+      </div>
+      <div class="weather-detail-item">
+        <div class="wd-icon">💨</div>
+        <div class="wd-label">风力</div>
+        <div class="wd-value" id="windSpeed">--</div>
+      </div>
+    </div>
+
+    <div class="advice-list" id="adviceList"></div>
+  </div>
+
+  <!-- ========== 页面3：例假 ========== -->
+  <div class="page" id="page-period">
+    <div class="card">
+      <div class="calendar-header">
+        <button onclick="prevMonth()">◀</button>
+        <span class="month-title" id="monthTitle"></span>
+        <button onclick="nextMonth()">▶</button>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <button class="btn-record" onclick="recordToday()">🌸 记录今天</button>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px;">📖 经期护理指南</h3>
+      <div class="guide-tabs">
+        <span class="guide-tab active" onclick="switchGuide('diet', this)">🍎 饮食</span>
+        <span class="guide-tab" onclick="switchGuide('exercise', this)">🧘 运动</span>
+        <span class="guide-tab" onclick="switchGuide('body', this)">💆 身体</span>
+        <span class="guide-tab" onclick="switchGuide('mood', this)">💗 情绪</span>
+        <span class="guide-tab" onclick="switchGuide('avoid', this)">⚠️ 避免</span>
+      </div>
+      <div class="guide-content" id="guideContent"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px;">📋 历史记录</h3>
+      <div class="history-list" id="historyList">
+        <div style="color:var(--text-light);text-align:center;padding:20px;">暂无记录</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 页面4：习惯 ========== -->
+  <div class="page" id="page-habits">
+    <div class="habit-header">
+      <div>
+        <h2>🌸 今日打卡</h2>
+        <span class="date-text" id="habitDate"></span>
+      </div>
+      <button class="btn-add" onclick="showAddHabit()">＋</button>
+    </div>
+    <div class="habit-list" id="habitList"></div>
+  </div>
+
+  <!-- ========== 页面5：待办 ========== -->
+  <div class="page" id="page-todos">
+    <div class="todo-header">
+      <h2>📝 待办事项</h2>
+      <button class="btn-add-todo" onclick="showAddTodo()">＋</button>
+    </div>
+    <div class="todo-list" id="todoList"></div>
+  </div>
+
+</div>
+
+<!-- 底部导航 -->
+<nav class="bottom-nav">
+  <div class="nav-item active" data-page="today" onclick="switchPage('today')">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">今日</span>
+  </div>
+  <div class="nav-item" data-page="weather" onclick="switchPage('weather')">
+    <span class="nav-icon">🌈</span>
+    <span class="nav-label">天气</span>
+  </div>
+  <div class="nav-item" data-page="period" onclick="switchPage('period')">
+    <span class="nav-icon">📅</span>
+    <span class="nav-label">例假</span>
+  </div>
+  <div class="nav-item" data-page="habits" onclick="switchPage('habits')">
+    <span class="nav-icon">⭐</span>
+    <span class="nav-label">习惯</span>
+  </div>
+  <div class="nav-item" data-page="todos" onclick="switchPage('todos')">
+    <span class="nav-icon">📋</span>
+    <span class="nav-label">待办</span>
+  </div>
+</nav>
+
+<!-- 新增习惯弹窗 -->
+<div class="modal-overlay" id="modalHabit">
+  <div class="modal">
+    <h3>🌟 新增打卡项</h3>
+    <input type="text" id="habitNameInput" placeholder="习惯名称" maxlength="20">
+    <input type="text" id="habitIconInput" placeholder="图标（emoji，如 💊）" maxlength="4">
+    <div class="btn-row">
+      <button class="btn btn-cancel" onclick="closeModal('modalHabit')">取消</button>
+      <button class="btn btn-primary" onclick="addHabit()">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 新增待办弹窗 -->
+<div class="modal-overlay" id="modalTodo">
+  <div class="modal">
+    <h3>📝 新增待办</h3>
+    <input type="text" id="todoTextInput" placeholder="待办内容" maxlength="50">
+    <select id="todoPriorityInput">
+      <option value="">普通</option>
+      <option value="important">🔴 重要</option>
+      <option value="urgent">🟠 紧急</option>
+    </select>
+    <div class="btn-row">
+      <button class="btn btn-cancel" onclick="closeModal('modalTodo')">取消</button>
+      <button class="btn btn-primary" onclick="addTodo()">确定</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== 数据存储 ====================
+const STORAGE_KEY = 'princess_data';
+
+function loadData() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) return JSON.parse(raw);
+  return {
+    periods: [],           // 经期日期数组 ["YYYY-MM-DD", ...]
+    habits: [
+      { id:1, name:'喝水 8 杯', icon:'💧', done:false },
+      { id:2, name:'吃水果', icon:'🍎', done:false },
+      { id:3, name:'12 点前睡觉', icon:'😴', done:false },
+      { id:4, name:'认真护肤', icon:'✨', done:false },
+      { id:5, name:'做家务', icon:'🏠', done:false },
+      { id:6, name:'拉伸放松', icon:'🧘', done:false },
+      { id:7, name:'补充维 C', icon:'💊', done:false },
+      { id:8, name:'散步 30 分钟', icon:'🚶', done:false },
+      { id:9, name:'阅读 20 分钟', icon:'📖', done:false },
+    ],
+    habitHistory: {},      // {"YYYY-MM-DD": [done_ids]}
+    todos: [
+      { id:1, text:'整理衣柜', priority:'important', done:false },
+      { id:2, text:'买卫生巾', priority:'urgent', done:false },
+      { id:3, text:'预约美容院', priority:'', done:false },
+    ],
+    todoIdCounter: 4,
+    habitIdCounter: 10,
+  };
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+let data = loadData();
+let todayStr = new Date().toISOString().split('T')[0];
+
+// 每天重置习惯打卡状态
+function resetHabitsIfNewDay() {
+  if (!data.habitHistory[todayStr]) {
+    data.habits.forEach(h => h.done = false);
+  } else {
+    const doneIds = data.habitHistory[todayStr];
+    data.habits.forEach(h => h.done = doneIds.includes(h.id));
+  }
+  saveData(data);
+}
+resetHabitsIfNewDay();
+
+// ==================== 导航 ====================
+function switchPage(pageName) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + pageName);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navItem = document.querySelector(`.nav-item[data-page="${pageName}"]`);
+  if (navItem) navItem.classList.add('active');
+
+  if (pageName === 'today') refreshToday();
+  if (pageName === 'weather') refreshWeather();
+  if (pageName === 'period') refreshPeriod();
+  if (pageName === 'habits') refreshHabits();
+  if (pageName === 'todos') refreshTodos();
+}
+
+// ==================== 今日页面 ====================
+function getLoveDays() {
+  const start = new Date(2025, 1, 5); // 2025.2.5 (month is 0-indexed)
+  const today = new Date();
+  return Math.floor((today - start) / (1000 * 60 * 60 * 24));
+}
+
+const greetings = [
+  '加油，你是最棒的小宝宝！💪',
+  '今天也要元气满满哦～🌸',
+  '小公主，今天要开心呀！👑',
+  '你是世界上最可爱的女孩子！💗',
+  '今天也要好好爱自己～🎀',
+  '每一天都值得被温柔对待 ✨',
+  '记得微笑，你很漂亮！😊',
+  '不管怎样，你都是最棒的！💖',
+];
+
+function refreshToday() {
+  document.getElementById('loveCount').textContent = getLoveDays();
+  const g = greetings[new Date().getDate() % greetings.length];
+  document.getElementById('greetingText').textContent = g;
+
+  // 今日天气
+  if (window._cachedWeather) {
+    document.getElementById('todayWeather').textContent = window._cachedWeather.temp + '° ' + window._cachedWeather.desc;
+  }
+
+  // 下次经期
+  updateNextPeriod();
+
+  // 今日打卡
+  const total = data.habits.length;
+  const done = data.habits.filter(h => h.done).length;
+  document.getElementById('todayCheckins').textContent = done + '/' + total;
+
+  // 待办
+  const undone = data.todos.filter(t => !t.done).length;
+  document.getElementById('todoCount').textContent = undone;
+}
+
+function updateNextPeriod() {
+  if (data.periods.length === 0) {
+    document.getElementById('nextPeriod').textContent = '暂无数据';
+    document.getElementById('nextPeriod').style.fontSize = '0.9rem';
+    return;
+  }
+  const sorted = [...data.periods].sort();
+  const last = sorted[sorted.length - 1];
+  const lastDate = new Date(last);
+  const predicted = new Date(lastDate);
+  predicted.setDate(predicted.getDate() + 28);
+  const predStr = predicted.toISOString().split('T')[0];
+
+  if (predStr <= todayStr) {
+    document.getElementById('nextPeriod').textContent = '请注意';
+    document.getElementById('nextPeriod').style.fontSize = '0.9rem';
+  } else {
+    const diff = Math.floor((predicted - new Date()) / (1000 * 60 * 60 * 24));
+    document.getElementById('nextPeriod').textContent = diff + '天后';
+    document.getElementById('nextPeriod').style.fontSize = '1.2rem';
+  }
+}
+
+// ==================== 天气页面 ====================
+const TAIZHOU_LAT = 32.49;
+const TAIZHOU_LON = 119.92;
+
+function getWeatherEmoji(code) {
+  if (code === 0) return '☀️';
+  if (code <= 3) return '⛅';
+  if (code <= 48) return '🌫️';
+  if (code <= 55) return '🌧️';
+  if (code <= 65) return '🌧️';
+  if (code <= 75) return '❄️';
+  if (code <= 82) return '🌦️';
+  return '⛈️';
+}
+function getWeatherDesc(code) {
+  if (code === 0) return '晴';
+  if (code === 1) return '少云';
+  if (code === 2) return '多云';
+  if (code === 3) return '阴';
+  if (code <= 48) return '雾';
+  if (code <= 55) return '毛毛雨';
+  if (code <= 65) return '雨';
+  if (code <= 75) return '雪';
+  if (code <= 82) return '阵雨';
+  return '雷暴';
+}
+
+function getAdvice(temp, code, tempMax, tempMin) {
+  const items = [];
+  // 穿衣
+  let cloth = '';
+  if (temp <= 5) cloth = '天气寒冷，建议穿厚羽绒服、棉衣、毛衣，注意保暖哦～🧣';
+  else if (temp <= 15) cloth = '气温偏凉，建议穿薄羽绒服、夹克或风衣，早晚加衣～🧥';
+  else if (temp <= 25) cloth = '温度舒适，穿长袖T恤、薄外套即可，美美哒～👗';
+  else cloth = '天气较热，穿短袖、裙子、短裤，注意防晒～👒';
+  items.push({ title:'👗 穿衣建议', text:cloth });
+
+  // 护肤
+  let skin = '';
+  if (code <= 3 && temp > 20) skin = '紫外线较强，出门记得涂防晒霜哦～SPF30+ 比较合适 ☀️';
+  else if (code > 60) skin = '雨天湿度大，护肤以保湿为主，清爽型护肤品更适合～💧';
+  else if (temp <= 10) skin = '天气干燥寒冷，记得用滋润型面霜，保护好小脸蛋～🧴';
+  else skin = '日常护肤即可，保湿+防晒是基础哦～✨';
+  items.push({ title:'🧴 护肤建议', text:skin });
+
+  // 温差
+  const diff = tempMax - tempMin;
+  let diffText = '';
+  if (diff >= 10) diffText = '昼夜温差较大（' + diff + '°C），早晚记得添衣，小心着凉～🌡️';
+  else diffText = '昼夜温差不大，温度舒适稳定～☺️';
+  items.push({ title:'🌡️ 温差提醒', text:diffText });
+
+  // 综合
+  let all = '';
+  if (code >= 60 && code <= 65) all = '今天有雨，出门记得带伞哦～🌂 心情也要保持晴朗！';
+  else if (code === 0 && temp >= 15 && temp <= 28) all = '天气超好！适合出门散步、逛街，享受美好的一天～🌸';
+  else if (temp > 35) all = '天气炎热，多喝水，避免中午外出，小心中暑～💦';
+  else if (temp <= 0) all = '天气寒冷，多喝热水，注意手脚保暖～🧤';
+  else all = '今天也是美好的一天，保持好心情最重要哦～💗';
+  items.push({ title:'💗 综合提醒', text:all });
+
+  return items;
+}
+
+async function refreshWeather() {
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${TAIZHOU_LAT}&longitude=${TAIZHOU_LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Asia%2FShanghai&forecast_days=4`;
+    const resp = await fetch(url);
+    const json = await resp.json();
+
+    const current = json.current;
+    const temp = Math.round(current.temperature_2m);
+    const code = current.weather_code;
+    const desc = getWeatherDesc(code);
+    const emoji = getWeatherEmoji(code);
+
+    document.getElementById('wTemp').textContent = temp + '°';
+    document.getElementById('wDesc').textContent = emoji + ' ' + desc;
+    document.getElementById('feelsLike').textContent = Math.round(current.apparent_temperature) + '°';
+    document.getElementById('humidity').textContent = current.relative_humidity + '%';
+    document.getElementById('windSpeed').textContent = Math.round(current.wind_speed_10m) + ' km/h';
+
+    window._cachedWeather = { temp, desc: emoji + desc };
+
+    // 预报
+    const daily = json.daily;
+    let fcHTML = '';
+    const dayNames = ['周日','周一','周二','周三','周四','周五','周六'];
+    for (let i = 0; i < 3; i++) {
+      const d = new Date(daily.time[i]);
+      const dayName = i === 0 ? '明天' : i === 1 ? '后天' : dayNames[d.getDay()];
+      fcHTML += `<div class="forecast-item">
+        <div class="fc-day">${dayName}</div>
+        <div class="fc-icon">${getWeatherEmoji(daily.weather_code[i])}</div>
+        <div class="fc-temp">${Math.round(daily.temperature_2m_min[i])}° ~ ${Math.round(daily.temperature_2m_max[i])}°</div>
+      </div>`;
+    }
+    document.getElementById('forecastRow').innerHTML = fcHTML;
+
+    // 生活提醒
+    const advice = getAdvice(temp, code, daily.temperature_2m_max[0], daily.temperature_2m_min[0]);
+    document.getElementById('adviceList').innerHTML = advice.map(a =>
+      `<div class="advice-item"><div class="advice-title">${a.title}</div><div class="advice-text">${a.text}</div></div>`
+    ).join('');
+
+  } catch (e) {
+    document.getElementById('wTemp').textContent = '25°';
+    document.getElementById('wDesc').textContent = '⛅ 多云（离线）';
+    document.getElementById('feelsLike').textContent = '26°';
+    document.getElementById('humidity').textContent = '60%';
+    document.getElementById('windSpeed').textContent = '8 km/h';
+    document.getElementById('forecastRow').innerHTML = `
+      <div class="forecast-item"><div class="fc-day">明天</div><div class="fc-icon">☀️</div><div class="fc-temp">18° ~ 28°</div></div>
+      <div class="forecast-item"><div class="fc-day">后天</div><div class="fc-icon">⛅</div><div class="fc-temp">17° ~ 26°</div></div>
+      <div class="forecast-item"><div class="fc-day">周六</div><div class="fc-icon">🌧️</div><div class="fc-temp">16° ~ 24°</div></div>`;
+    document.getElementById('adviceList').innerHTML = [
+      { title:'👗 穿衣建议', text:'温度舒适，穿长袖T恤、薄外套即可～' },
+      { title:'🧴 护肤建议', text:'日常保湿+防晒是基础哦～✨' },
+      { title:'🌡️ 温差提醒', text:'昼夜温差不大，温度舒适稳定～☺️' },
+      { title:'💗 综合提醒', text:'今天也是美好的一天，保持好心情最重要哦～💗' },
+    ].map(a => `<div class="advice-item"><div class="advice-title">${a.title}</div><div class="advice-text">${a.text}</div></div>`).join('');
+    window._cachedWeather = { temp:25, desc:'⛅ 多云' };
+  }
+  refreshToday();
+}
+
+// ==================== 例假页面 ====================
+let calYear, calMonth;
+
+function initCalendar() {
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth(); // 0-indexed
+}
+initCalendar();
+
+function renderCalendar() {
+  document.getElementById('monthTitle').textContent = calYear + '年 ' + (calMonth + 1) + '月';
+
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const firstDayOfWeek = new Date(calYear, calMonth, 1).getDay(); // 0=Sun
+
+  const headers = ['日','一','二','三','四','五','六'];
+  let html = headers.map(h => `<div class="day-header">${h}</div>`).join('');
+
+  const prevDays = new Date(calYear, calMonth, 0).getDate();
+
+  // 填充上个月末尾
+  for (let i = firstDayOfWeek - 1; i >= 0; i--) {
+    const d = prevDays - i;
+    const dateStr = `${calYear}-${String(calMonth).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    // Actually prev month
+    const prevM = calMonth === 0 ? 11 : calMonth - 1;
+    const prevY = calMonth === 0 ? calYear - 1 : calYear;
+    const ds = `${prevY}-${String(prevM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    html += `<div class="day-cell other-month">${d}</div>`;
+  }
+
+  // 本月
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isPeriod = data.periods.includes(ds);
+    const isToday = ds === todayStr;
+    let cls = 'day-cell';
+    if (isPeriod) cls += ' period';
+    if (isToday) cls += ' today';
+    html += `<div class="day-cell ${cls}" onclick="togglePeriodDay('${ds}')">${d}</div>`;
+  }
+
+  // 填充下个月
+  const totalCells = firstDayOfWeek + daysInMonth;
+  const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+  for (let d = 1; d <= remaining; d++) {
+    html += `<div class="day-cell other-month">${d}</div>`;
+  }
+
+  document.getElementById('calendarGrid').innerHTML = html;
+}
+
+function togglePeriodDay(ds) {
+  const idx = data.periods.indexOf(ds);
+  if (idx >= 0) {
+    data.periods.splice(idx, 1);
+  } else {
+    data.periods.push(ds);
+    data.periods.sort();
+  }
+  saveData(data);
+  renderCalendar();
+  refreshHistory();
+  updateNextPeriod();
+}
+
+function recordToday() {
+  const ds = todayStr;
+  if (!data.periods.includes(ds)) {
+    data.periods.push(ds);
+    data.periods.sort();
+    saveData(data);
+  }
+  renderCalendar();
+  refreshHistory();
+  updateNextPeriod();
+  // 动画反馈
+  const btn = document.querySelector('.btn-record');
+  btn.textContent = '✅ 已记录今天！';
+  btn.style.background = 'linear-gradient(135deg, #FFB6C1, #FF91A4)';
+  setTimeout(() => {
+    btn.textContent = '🌸 记录今天';
+    btn.style.background = 'linear-gradient(135deg, var(--pink) 0%, var(--pink-dark) 100%)';
+  }, 1500);
+}
+
+function prevMonth() {
+  calMonth--;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+}
+function nextMonth() {
+  calMonth++;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+}
+
+function refreshHistory() {
+  const sorted = [...data.periods].sort().reverse();
+  if (sorted.length === 0) {
+    document.getElementById('historyList').innerHTML = '<div style="color:var(--text-light);text-align:center;padding:20px;">暂无记录</div>';
+    return;
+  }
+  document.getElementById('historyList').innerHTML = sorted.slice(0, 12).map(ds => `
+    <div class="history-item">
+      <span>📅 ${ds}</span>
+      <span style="cursor:pointer;color:var(--pink);" onclick="removePeriod('${ds}')">删除</span>
+    </div>
+  `).join('');
+}
+function removePeriod(ds) {
+  data.periods = data.periods.filter(p => p !== ds);
+  saveData(data);
+  renderCalendar();
+  refreshHistory();
+  updateNextPeriod();
+}
+
+const guides = {
+  diet: `🍵 <b>温补推荐：</b>红糖姜茶、桂圆红枣汤、小米粥、热牛奶<br>
+🍎 <b>推荐食物：</b>菠菜（补铁）、香蕉（补钾）、坚果、全麦面包、深色蔬菜<br>
+🚫 <b>忌口：</b>生冷食物、冰饮、辛辣、咖啡因、过咸食物`,
+  exercise: `🧘 <b>推荐运动：</b>散步、瑜伽（温和体式）、拉伸、冥想<br>
+⏰ 每次 15-30 分钟即可，不要过度<br>
+🚫 <b>禁忌：</b>剧烈运动、仰卧起坐、深蹲、游泳、长时间站立`,
+  body: `🔥 <b>保暖：</b>腹部贴暖宝宝、热水袋敷肚子、穿长袜保暖脚踝<br>
+😴 <b>睡眠：</b>保证 8 小时以上，左侧卧可缓解腹痛<br>
+💆 <b>缓解腹痛：</b>顺时针轻柔按摩小腹、热敷、喝温热红糖水`,
+  mood: `💗 经期情绪波动是正常的，不要责怪自己～<br>
+🎵 听舒缓音乐、看喜欢的剧、和闺蜜聊天<br>
+📔 写日记记录感受，觉察自己的情绪变化<br>
+🌸 告诉自己：这几天辛苦啦，要对自己好一点！`,
+  avoid: `⚠️ <b>经期禁忌事项：</b><br>
+❌ 吃冰的、喝冷饮<br>
+❌ 剧烈运动、搬重物<br>
+❌ 熬夜、过度劳累<br>
+❌ 饮酒、吸烟<br>
+❌ 盆浴、游泳<br>
+❌ 穿紧身裤<br>
+❌ 性生活<br>
+❌ 情绪大起大落`,
+};
+function switchGuide(key, el) {
+  document.querySelectorAll('.guide-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('guideContent').innerHTML = guides[key];
+}
+
+function refreshPeriod() {
+  renderCalendar();
+  refreshHistory();
+  switchGuide('diet', document.querySelector('.guide-tab'));
+}
+
+// ==================== 习惯页面 ====================
+function refreshHabits() {
+  document.getElementById('habitDate').textContent = todayStr;
+  document.getElementById('habitList').innerHTML = data.habits.map(h => `
+    <div class="habit-item ${h.done ? 'done' : ''}" onclick="toggleHabit(${h.id})">
+      <span class="habit-icon">${h.icon}</span>
+      <span class="habit-name">${h.name}</span>
+      <span class="habit-check">✓</span>
+      ${!h.id.toString().startsWith('d') ? `<span style="cursor:pointer;color:var(--pink-light);padding:4px;" onclick="event.stopPropagation();deleteHabit(${h.id})">🗑</span>` : ''}
+    </div>
+  `).join('');
+  refreshToday();
+}
+
+function toggleHabit(id) {
+  const h = data.habits.find(h => h.id === id);
+  if (!h) return;
+  h.done = !h.done;
+
+  if (!data.habitHistory[todayStr]) data.habitHistory[todayStr] = [];
+  if (h.done) {
+    if (!data.habitHistory[todayStr].includes(id)) data.habitHistory[todayStr].push(id);
+  } else {
+    data.habitHistory[todayStr] = data.habitHistory[todayStr].filter(i => i !== id);
+  }
+  saveData(data);
+  refreshHabits();
+}
+
+function deleteHabit(id) {
+  data.habits = data.habits.filter(h => h.id !== id);
+  saveData(data);
+  refreshHabits();
+}
+
+function showAddHabit() {
+  document.getElementById('modalHabit').classList.add('show');
+  document.getElementById('habitNameInput').value = '';
+  document.getElementById('habitIconInput').value = '';
+  document.getElementById('habitNameInput').focus();
+}
+
+function addHabit() {
+  const name = document.getElementById('habitNameInput').value.trim();
+  const icon = document.getElementById('habitIconInput').value.trim() || '⭐';
+  if (!name) return;
+  data.habits.push({ id: data.habitIdCounter++, name, icon, done: false });
+  saveData(data);
+  closeModal('modalHabit');
+  refreshHabits();
+}
+
+// ==================== 待办页面 ====================
+function refreshTodos() {
+  document.getElementById('todoList').innerHTML = data.todos.map(t => `
+    <div class="todo-item ${t.done ? 'done' : ''}">
+      <span class="todo-check" onclick="toggleTodo(${t.id})">✓</span>
+      <span class="todo-text">${t.text}</span>
+      <span class="todo-tags">
+        ${t.priority === 'important' ? '<span class="todo-tag important">重要</span>' : ''}
+        ${t.priority === 'urgent' ? '<span class="todo-tag urgent">紧急</span>' : ''}
+      </span>
+      <button class="todo-delete" onclick="deleteTodo(${t.id})">✕</button>
+    </div>
+  `).join('');
+  if (data.todos.length === 0) {
+    document.getElementById('todoList').innerHTML = '<div style="text-align:center;color:var(--text-light);padding:40px;">✨ 暂无待办事项</div>';
+  }
+  refreshToday();
+}
+
+function toggleTodo(id) {
+  const t = data.todos.find(t => t.id === id);
+  if (!t) return;
+  t.done = !t.done;
+  saveData(data);
+  refreshTodos();
+}
+
+function deleteTodo(id) {
+  data.todos = data.todos.filter(t => t.id !== id);
+  saveData(data);
+  refreshTodos();
+}
+
+function showAddTodo() {
+  document.getElementById('modalTodo').classList.add('show');
+  document.getElementById('todoTextInput').value = '';
+  document.getElementById('todoPriorityInput').value = '';
+  document.getElementById('todoTextInput').focus();
+}
+
+function addTodo() {
+  const text = document.getElementById('todoTextInput').value.trim();
+  const priority = document.getElementById('todoPriorityInput').value;
+  if (!text) return;
+  data.todos.push({ id: data.todoIdCounter++, text, priority, done: false });
+  saveData(data);
+  closeModal('modalTodo');
+  refreshTodos();
+}
+
+// ==================== 弹窗 ====================
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) closeModal(this.id);
+  });
+});
+
+// ==================== 初始化 ====================
+function init() {
+  refreshToday();
+  refreshWeather();
+  refreshPeriod();
+  refreshHabits();
+  refreshTodos();
+}
+
+init();
+</script>
+</body>
+</html>
